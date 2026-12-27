@@ -30,7 +30,7 @@
 
 需要 Minecraft 26.3 或 26.4，以及对应版本的 NeoForge（26.3 用 26.3.0.119 或更新的 26.3.x，26.4 用 26.4.0.34-beta 或更新的版本）。
 
-把 `legacysharpness-1.1.0.jar` 放进 `mods` 目录，启动游戏即可。如果其他地方也有 `data/minecraft/enchantment/sharpness.json` 这个覆盖文件，后加载的会生效。
+把 `legacysharpness-1.0.0.jar` 放进 `mods` 目录，启动游戏即可。如果其他地方也有 `data/minecraft/enchantment/sharpness.json` 这个覆盖文件，后加载的会生效。
 
 ## 从源码构建
 
@@ -40,13 +40,13 @@
 ./gradlew build
 ```
 
-Windows 用 `gradlew.bat build`。jar 会生成在 `build/libs/legacysharpness-1.1.0.jar`。
+Windows 用 `gradlew.bat build`。jar 会生成在 `build/libs/legacysharpness-1.0.0.jar`。
 
 项目以 Minecraft 26.3 / NeoForge 26.3.0.119 为编译目标，模组元数据中的版本范围是 Minecraft `[26.3,26.5)`、NeoForge `[26.3.0.0-beta,26.5)`。
 
 ## 测试情况
 
-1.1.0 的 jar 分别在 Minecraft 26.3 + NeoForge 26.3.0.119 和 Minecraft 26.4 + NeoForge 26.4.0.34-beta 的专用服务器上启动过。服务端读取到的锋利 1–5 级伤害加成为 1.25 / 2.5 / 3.75 / 5 / 6.25。
+1.0.0 的 jar 分别在 Minecraft 26.3 + NeoForge 26.3.0.119 和 Minecraft 26.4 + NeoForge 26.4.0.34-beta 的专用服务器上启动过。服务端读取到的锋利 1–5 级伤害加成为 1.25 / 2.5 / 3.75 / 5 / 6.25。
 
 提示框部分没有在图形客户端里实际看过，只确认了代码可以编译、所用 API 在两个版本中都存在。
 
