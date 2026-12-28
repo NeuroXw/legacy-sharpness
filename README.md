@@ -1,5 +1,10 @@
 # Legacy Sharpness
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](https://github.com/NeuroXw/legacy-sharpness/blob/main/LICENSE)
+[![Java 25](https://img.shields.io/badge/java-25-red?style=flat-square)](https://adoptium.net/)
+[![Minecraft 26.3 | 26.4](https://img.shields.io/badge/minecraft-26.3%20%7C%2026.4-green?style=flat-square)](https://www.minecraft.net/)
+[![NeoForge 26.3.x | 26.4.x](https://img.shields.io/badge/neoforge-26.3.x%20%7C%2026.4.x-orange?style=flat-square)](https://neoforged.net/)
+
 一个 NeoForge 小模组，把锋利附魔改回 1.8.9 的伤害公式：每级增加 1.25 点攻击伤害，并在物品提示框里显示这部分加成。
 
 支持 Minecraft 26.3 和 26.4，需要 NeoForge 26.3.x / 26.4.x 以及 Java 25。
@@ -52,4 +57,4 @@ Windows 用 `gradlew.bat build`。jar 会生成在 `build/libs/legacysharpness-1
 
 ## 许可
 
-MIT，见 `LICENSE`。
+MIT，见 [LICENSE](LICENSE)。
