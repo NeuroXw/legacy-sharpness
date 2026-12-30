@@ -2,12 +2,14 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](https://github.com/NeuroXw/legacy-sharpness/blob/main/LICENSE)
 [![Java 25](https://img.shields.io/badge/java-25-red?style=flat-square)](https://adoptium.net/)
-[![Minecraft 26.3 | 26.4](https://img.shields.io/badge/minecraft-26.3%20%7C%2026.4-green?style=flat-square)](https://www.minecraft.net/)
-[![NeoForge 26.3.x | 26.4.x](https://img.shields.io/badge/neoforge-26.3.x%20%7C%2026.4.x-orange?style=flat-square)](https://neoforged.net/)
+[![Minecraft 26.2+](https://img.shields.io/badge/minecraft-26.2%2B-green?style=flat-square)](https://www.minecraft.net/)
+[![NeoForge 26.2+](https://img.shields.io/badge/neoforge-26.2%2B-orange?style=flat-square)](https://neoforged.net/)
+[![Forge 26.2+](https://img.shields.io/badge/forge-26.2%2B-orange?style=flat-square)](https://files.minecraftforge.net/)
+[![Fabric 26.2+](https://img.shields.io/badge/fabric-26.2%2B-yellow?style=flat-square)](https://fabricmc.net/)
 
-一个 NeoForge 小模组，把锋利附魔改回 1.8.9 的伤害公式：每级增加 1.25 点攻击伤害，并在物品提示框里显示这部分加成。
+一个小模组，把锋利附魔改回 1.8.9 的伤害公式：每级增加 1.25 点攻击伤害，并在物品提示框里显示这部分加成。
 
-支持 Minecraft 26.3 和 26.4，需要 NeoForge 26.3.x / 26.4.x 以及 Java 25。
+支持 NeoForge、Forge 和 Fabric，需要 Java 25。可用的 Minecraft 版本和对应的 jar 以 Release 页面为准。
 
 ## 修改内容
 
@@ -19,7 +21,7 @@
 
 伤害仍在攻击命中时由原版结算，玩家属性面板里的“攻击伤害”不会变化。这和旧版锋利的做法一致。
 
-26.3 和 26.4 的锋利定义结构相同，因此同一份文件可以同时用于两个版本。攻速、盾牌、暴击、护甲以及其他附魔都没有改动。
+所支持版本的锋利定义结构相同，因此同一份数据文件可以复用。攻速、盾牌、暴击、护甲以及其他附魔都没有改动。
 
 ## 提示框
 
@@ -33,27 +35,25 @@
 
 ## 安装
 
-需要 Minecraft 26.3 或 26.4，以及对应版本的 NeoForge（26.3 用 26.3.0.119 或更新的 26.3.x，26.4 用 26.4.0.34-beta 或更新的版本）。
+选一个与你的 Minecraft 版本和加载器对应的 jar，放进 `mods` 目录。
 
-把 `legacysharpness-1.0.0.jar` 放进 `mods` 目录，启动游戏即可。如果其他地方也有 `data/minecraft/enchantment/sharpness.json` 这个覆盖文件，后加载的会生效。
+Fabric 版需要 Fabric API；NeoForge 和 Forge 版不需要额外的前置模组。如果别的模组也覆盖了 `data/minecraft/enchantment/sharpness.json`，后加载的那个会生效。
 
 ## 从源码构建
 
-需要 JDK 25：
+需要 JDK 25。三个加载器各有一个独立的 Gradle 工程：
+
+- `legacy-sharpness/`：NeoForge
+- `legacy-sharpness-forge/`：Forge
+- `legacy-sharpness-fabric/`：Fabric
+
+进入对应工程目录后执行：
 
 ```bash
 ./gradlew build
 ```
 
-Windows 用 `gradlew.bat build`。jar 会生成在 `build/libs/legacysharpness-1.0.0.jar`。
-
-项目以 Minecraft 26.3 / NeoForge 26.3.0.119 为编译目标，模组元数据中的版本范围是 Minecraft `[26.3,26.5)`、NeoForge `[26.3.0.0-beta,26.5)`。
-
-## 测试情况
-
-1.0.0 的 jar 分别在 Minecraft 26.3 + NeoForge 26.3.0.119 和 Minecraft 26.4 + NeoForge 26.4.0.34-beta 的专用服务器上启动过。服务端读取到的锋利 1–5 级伤害加成为 1.25 / 2.5 / 3.75 / 5 / 6.25。
-
-提示框部分没有在图形客户端里实际看过，只确认了代码可以编译、所用 API 在两个版本中都存在。
+jar 会生成在工程的 `build/libs/` 下。Windows 用 `gradlew.bat build`。
 
 ## 许可
 
